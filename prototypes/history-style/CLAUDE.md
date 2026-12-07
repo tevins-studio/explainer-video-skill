@@ -11,7 +11,7 @@ analysis: `in/brief.md`). Stage 1 only: one sample scene, a still. No script, no
 | Id | Storyboard | Output |
 |---|---|---|
 | `Stage1Sample` | — | `work/review/stage1-sample.png` (first try, rejected: too cartoony) |
-| — (local image model) | `in/stage1-ink-prompt-v3.txt` | `work/review/stage1-sample-v2.png` (the current stage 1 still) |
+| — (local image model) | `in/stage1-ink-prompt-v3.md` | `work/review/stage1-sample-v2.png` (the current stage 1 still) |
 | `Full` | `storyboard.json` | not made yet |
 
 ## Status
@@ -31,8 +31,8 @@ analysis: `in/brief.md`). Stage 1 only: one sample scene, a still. No script, no
 cd prototypes/history-style
 # the current still (free, local; ~7 min draft + ~13 min refine on 4 CPU cores)
 pip install stable-diffusion-cpp-python      # model files: see the header of scripts/gen-image-local.py
-python3 scripts/gen-image-local.py "$(cat in/stage1-ink-prompt-v3.txt)" work/drafts/ink-b3.png --size 576x320 --seed 17
-python3 scripts/gen-image-local.py "$(cat in/stage1-ink-prompt-v3.txt)" work/drafts/ink-b3-hi.png --size 1152x640 --seed 17 --refine work/drafts/ink-b3.png --strength 0.42
+python3 scripts/gen-image-local.py "$(cat in/stage1-ink-prompt-v3.md)" work/drafts/ink-b3.png --size 576x320 --seed 17
+python3 scripts/gen-image-local.py "$(cat in/stage1-ink-prompt-v3.md)" work/drafts/ink-b3-hi.png --size 1152x640 --seed 17 --refine work/drafts/ink-b3.png --strength 0.42
 # then the spearhead recolour and the 1920x1080 upscale (see the 2026-12-07 status entry)
 ```
 
