@@ -59,3 +59,22 @@ export const Frame1: React.FC = () => (
   </AbsoluteFill>
 );
 export { GUTTER };
+
+/** Frame 10: back to the start: the same presenter, the same house, the same spot as frame 1,
+ *  now turning to the solution with a friendly, open gesture. The gutter is still blocked: it is
+ *  cleaned in frame 11. */
+export const Frame10: React.FC = () => (
+  <AbsoluteFill>
+    <HouseScene f={0} cam={CAM0} blocked front={
+      <g>
+        <Presenter x={800} y={1690} scale={0.7} pose={{ ...POSES.welcome, armR: [-24, -64] }} face={FACES.happy} />
+      </g>
+    } />
+    <div style={{ position: "absolute", left: 60, right: 60, top: 150, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "rgba(11,21,33,0.82)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 50,
+        lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
+        The good news? It's easy to prevent.
+      </div>
+    </div>
+  </AbsoluteFill>
+);

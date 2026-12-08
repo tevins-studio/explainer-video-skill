@@ -7,7 +7,7 @@ import storyboard from "../storyboard.json";
 
 import type { Storyboard } from "./types";
 import { PreviewClip, PreviewCutaway, PreviewPresenter } from "./rol/Preview";
-import { DesignSheet, Frame1 } from "./rol/Frames";
+import { DesignSheet, Frame1, Frame10 } from "./rol/Frames";
 import { Frame2 } from "./rol/Frame2";
 import { Frame3 } from "./rol/Frame3";
 import { Frame4 } from "./rol/Frame4";
@@ -43,6 +43,7 @@ export const Root: React.FC = () => (
     <Composition id="Frame07" component={Frame7} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame08" component={Frame8} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame09" component={Frame9} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+    <Composition id="Frame10" component={Frame10} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     {SAMPLE.length > 0 && (
       <Composition id="Sample" component={Body} width={1920} height={1080} fps={FPS}
         durationInFrames={layout(SAMPLE).total} defaultProps={{ ids: SAMPLE }} />
