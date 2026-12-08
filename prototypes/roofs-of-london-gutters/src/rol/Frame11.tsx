@@ -6,21 +6,20 @@ import { BLUE, FONT, NAVY, WHITE } from "./brand";
 
 /** Frame 11: the fix, done safely. A Roofs of London roofer on a ladder clears the gutter by hand
  *  into a bucket hooked to the ladder, keeping three points of contact. The ladder stands on firm,
- *  level ground at a safe angle, is held off the gutter by a stand-off (stay) resting on the wall,
- *  and extends above the work position. The presenter foots the ladder at its base: one foot on
+ *  level ground at a safe angle and rests on the brickwork just below the gutter, never on the
+ *  gutter itself. The presenter foots the ladder at its base: one foot on
  *  the bottom rung, a hand on the stile, never holding the gutter. Behind the roofer, the gutter
  *  is already clear. */
 
 const INK = "#262a33";
-const LADDER = { top: 690, bot: 1690, cxTop: 565, cxBot: 560, wTop: 74, wBot: 150 };
-const STAY_Y = 880; // the stand-off bears on the brickwork below the gutter
+const LADDER = { top: 846, bot: 1690, cxTop: 565, cxBot: 560, wTop: 80, wBot: 150 };
 const lx = (y: number, side: -1 | 1) => {
   const k = (y - LADDER.top) / (LADDER.bot - LADDER.top);
   const cx = LADDER.cxTop + (LADDER.cxBot - LADDER.cxTop) * k;
   const w = LADDER.wTop + (LADDER.wBot - LADDER.wTop) * k;
   return cx + (side * w) / 2;
 };
-const RUNGS = Array.from({ length: 15 }, (_, i) => LADDER.top + 30 + i * ((LADDER.bot - LADDER.top - 60) / 14));
+const RUNGS = Array.from({ length: 13 }, (_, i) => LADDER.top + 30 + i * ((LADDER.bot - LADDER.top - 60) / 12));
 
 const Label: React.FC<{ x: number; y: number; to: [number, number]; text: string; w: number }> = ({ x, y, to, text, w }) => (
   <g>
@@ -72,10 +71,6 @@ export const Frame11: React.FC = () => {
   const handY = feetY - 1100 * 0.45; // the roofer's raised hand, at the gutter
   const ladder = (
     <g>
-      {/* the stand-off: a wide U-bar clamped to the stiles, its padded feet on the brickwork below the gutter */}
-      <path d={`M ${lx(STAY_Y, -1)} ${STAY_Y + 20} L ${lx(STAY_Y, -1) - 70} ${STAY_Y - 4} M ${lx(STAY_Y, 1)} ${STAY_Y + 20} L ${lx(STAY_Y, 1) + 70} ${STAY_Y - 4}`} stroke="#9aa1a9" strokeWidth={12} strokeLinecap="round" />
-      <path d={`M ${lx(STAY_Y, -1)} ${STAY_Y + 20} L ${lx(STAY_Y, -1) - 70} ${STAY_Y - 4} M ${lx(STAY_Y, 1)} ${STAY_Y + 20} L ${lx(STAY_Y, 1) + 70} ${STAY_Y - 4}`} stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none" />
-      {[-1, 1].map((sd) => <rect key={sd} x={lx(STAY_Y, sd as -1 | 1) + sd * 70 - 16} y={STAY_Y - 18} width={32} height={30} rx={8} fill="#2a2d31" stroke={INK} strokeWidth={2.5} />)}
       {/* stiles and rungs */}
       {[-1, 1].map((sd) => (
         <g key={`s${sd}`}>
@@ -119,10 +114,9 @@ export const Frame11: React.FC = () => {
           <Presenter x={760} y={1690} scale={0.62} face={FACES.talking}
             pose={{ ...POSES.stand, armR: [-14, -20], handR: "grip", legR: [-35, -9], legL: [4, 1], head: -4 }} />
           {/* safety labels */}
-          <Label x={600} y={650} to={[lx(STAY_Y, 1) + 70, STAY_Y]} text="Stand-off keeps it off the gutter" w={450} />
           <Label x={30} y={1100} to={[LADDER.cxTop - 45 + 4, feetY - 640 * 0.45]} text="Three points of contact" w={330} />
           <Label x={40} y={1600} to={[lx(LADDER.bot, -1), LADDER.bot]} text="Firm, level base" w={250} />
-          <Label x={690} y={1790} to={[lx(RUNGS[14], 1) + 10, RUNGS[14] + 6]} text="Ladder footed" w={230} />
+          <Label x={690} y={1790} to={[lx(RUNGS[12], 1) + 10, RUNGS[12] + 6]} text="Ladder footed" w={230} />
         </g>
       } />
       <div style={{ position: "absolute", left: 60, right: 60, top: 150, display: "flex", justifyContent: "center" }}>
