@@ -272,7 +272,9 @@ export const Presenter: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand
   // the torso of the quarter-zip
   const torso = `M -96 ${shY - 10} Q -126 ${shY - 2} -132 ${shY + 30} Q -122 ${shY + 130} -110 ${hipY - 30} L -112 ${hipY + 18}
     Q 0 ${hipY + 32} 112 ${hipY + 18} L 110 ${hipY - 30} Q 122 ${shY + 130} 132 ${shY + 30} Q 126 ${shY - 2} 96 ${shY - 10} Q 0 ${shY - 30} -96 ${shY - 10} Z`;
-  const logoW = 104;
+  // the logo sits well inside the left chest panel: between the zip and the side seam
+  const logoW = 82;
+  const logoX = 22;
   const logoH = (logoW * 400) / 752;
 
   return (
@@ -329,8 +331,11 @@ export const Presenter: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand
             <feMerge><feMergeNode in="shadow" /><feMergeNode in="SourceGraphic" /><feMergeNode in="tex" /></feMerge>
           </filter>
         </defs>
-        <image href={staticFile("brand/logo-embroidery.png")} x={52} y={shY + 66} width={logoW} height={logoH}
-          preserveAspectRatio="xMidYMid meet" filter="url(#embroider)" />
+        <clipPath id="torsoClip"><path d={torso} /></clipPath>
+        <g clipPath="url(#torsoClip)">
+          <image href={staticFile("brand/logo-embroidery.png")} x={logoX} y={shY + 78} width={logoW} height={logoH}
+            preserveAspectRatio="xMidYMid meet" filter="url(#embroider)" />
+        </g>
         {/* forearm cuffs and hands */}
         {cuff(elR, wrR)}
         {cuff(elL, wrL)}

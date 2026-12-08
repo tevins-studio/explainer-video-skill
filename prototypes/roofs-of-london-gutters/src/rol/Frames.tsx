@@ -19,7 +19,7 @@ export const DesignSheet: React.FC = () => (
       <text x={340} y={1430} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={26} fill="#5a6475">full figure · about six heads tall</text>
       {/* logo detail: a close-up of the embroidery on the fabric */}
       <rect x={640} y={270} width={380} height={260} rx={18} fill="#1b2b45" stroke="#cfd6df" strokeWidth={3} />
-      <svg x={642} y={272} width={376} height={256} viewBox="16 -820 176 120">
+      <svg x={642} y={272} width={376} height={256} viewBox="-20 -810 176 120">
         <Presenter x={0} y={0} pose={POSES.stand} face={FACES.friendly} />
       </svg>
       <rect x={640} y={270} width={380} height={260} rx={18} fill="none" stroke="#cfd6df" strokeWidth={3} />
