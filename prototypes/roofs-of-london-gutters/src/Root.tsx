@@ -18,6 +18,7 @@ import { Frame8 } from "./rol/Frame8";
 import { Frame9 } from "./rol/Frame9";
 import { Frame11 } from "./rol/Frame11";
 import { Frame12 } from "./rol/Frame12";
+import { TOTAL as VIDEO_TOTAL, Video } from "./rol/Video";
 
 /** The sample holds the first beats, so a check render costs seconds, not minutes. */
 const SAMPLE = (storyboard as Storyboard).beats.slice(0, 4).map((b) => b.id);
@@ -34,6 +35,8 @@ export const Root: React.FC = () => (
     <Composition id="PreviewPresenter" component={PreviewPresenter} width={1080} height={1920} fps={FPS} durationInFrames={30} />
     <Composition id="PreviewCutaway" component={PreviewCutaway} width={1080} height={1920} fps={FPS} durationInFrames={30} />
     <Composition id="PreviewClip" component={PreviewClip} width={1080} height={1920} fps={FPS} durationInFrames={180} />
+    {/* the full vertical short, 1080 x 1920 */}
+    <Composition id="Video" component={Video} width={1080} height={1920} fps={FPS} durationInFrames={VIDEO_TOTAL} />
     {/* the storyboard frames, each approved as a still before it is animated */}
     <Composition id="DesignSheet" component={DesignSheet} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame01" component={Frame1} width={1080} height={1920} fps={FPS} durationInFrames={1} />

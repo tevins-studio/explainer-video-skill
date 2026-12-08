@@ -169,7 +169,7 @@ export const Frame6: React.FC = () => {
         <Label x={380} y={1460} to={[SAG0 + 162, FB + 60]} text="Decaying timber" w={320} />
         <rect width={1080} height={1920} fill="url(#f6-vig)" />
       </svg>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 120, display: "flex", justifyContent: "center" }}>
+      <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 120, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "rgba(11,21,33,0.85)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 48,
           lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
           Prolonged soaking can rot fascias, soffits and roof timbers.

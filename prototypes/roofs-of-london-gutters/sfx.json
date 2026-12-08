@@ -1,0 +1,7 @@
+{
+ "whoosh": [0.4, "fast whip pan whoosh for a scene change"],
+ "drip": [0.6, "two water drips from a leaking gutter joint"],
+ "rain": [4.0, "steady rain on a roof and gutter"],
+ "pop": [0.25, "soft pop: a badge appears"],
+ "sparkle": [0.8, "sparkle chime: a clean gutter, the end card"]
+}

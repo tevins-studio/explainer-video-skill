@@ -1,4 +1,5 @@
 import React from "react";
+import { useVideo, easeOut } from "./VideoCtx";
 import { AbsoluteFill } from "remotion";
 import { HouseScene, CAM0 } from "./House";
 import { FACES, POSES, Presenter } from "./Presenter";
@@ -10,10 +11,10 @@ import { BLUE, FONT, NAVY, WHITE } from "./brand";
 
 const INK = "#262a33";
 const PIV: [number, number] = [540, 720];
-const TILT = 13; // degrees, the heavy side down
+const TILT_MAX = 13; // degrees, the heavy side down
 const ARM = 255;
 const rad = (d: number) => (d * Math.PI) / 180;
-const end = (s: -1 | 1): [number, number] => [PIV[0] + s * ARM * Math.cos(rad(TILT)), PIV[1] + s * ARM * Math.sin(rad(TILT))];
+const endAt = (s: -1 | 1, tilt: number): [number, number] => [PIV[0] + s * ARM * Math.cos(rad(tilt)), PIV[1] + s * ARM * Math.sin(rad(tilt))];
 
 const Block: React.FC<{ y: number; w: number; text: string; c: string; icon: React.ReactNode }> = ({ y, w, text, c, icon }) => (
   <g transform={`translate(0 ${y})`}>
@@ -33,7 +34,11 @@ const I = {
 };
 
 export const Frame9: React.FC = () => {
-  const L = end(-1), R = end(1);
+  const v = useVideo();
+  // in the video the beam starts level and drops as the repairs land, with a small overshoot
+  const k = v.inVideo ? Math.min(1.08, easeOut((v.local - 14) / 22) * 1.08 - Math.max(0, (v.local - 40) / 20) * 0.08) : 1;
+  const TILT = TILT_MAX * Math.max(0, k);
+  const L = endAt(-1, TILT), R = endAt(1, TILT);
   const pan = (p: [number, number], w: number, k: string) => (
     <g key={k}>
       <path d={`M ${p[0]} ${p[1]} L ${p[0] - w / 2} ${p[1] + 150} M ${p[0]} ${p[1]} L ${p[0] + w / 2} ${p[1] + 150}`} stroke="#c9a34a" strokeWidth={5} />
@@ -89,7 +94,7 @@ export const Frame9: React.FC = () => {
         {/* the presenter, front left, pointing up at the heavy side */}
         <Presenter x={210} y={1900} scale={0.6} face={FACES.concerned} pose={{ ...POSES.pointUp, armL: [125, 140], head: 4 }} />
       </svg>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 110, display: "flex", justifyContent: "center" }}>
+      <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 110, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "rgba(5,10,18,0.9)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 46,
           lineHeight: 1.2, padding: "16px 28px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
           Repairs can cost far more than routine gutter maintenance.

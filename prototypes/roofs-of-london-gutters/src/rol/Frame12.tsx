@@ -1,4 +1,5 @@
 import React from "react";
+import { useVideo, easeOut } from "./VideoCtx";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { FACES, POSES, Presenter } from "./Presenter";
 import { BLUE, FONT, NAVY, WHITE } from "./brand";
@@ -23,7 +24,10 @@ const BADGES: { title: string; sub?: React.ReactNode; icon: React.ReactNode }[] 
   { title: "Vetted & trusted", sub: "by TradeWatch UK", icon: shield(<path d="M 0 -12 L 3.5 -4 L 12 -4 L 5 1.5 L 7.5 10 L 0 5 L -7.5 10 L -5 1.5 L -12 -4 L -3.5 -4 Z" fill={WHITE} />) },
 ];
 
-export const Frame12: React.FC = () => (
+export const Frame12: React.FC = () => {
+  const v = useVideo();
+  const pop = (at: number) => (v.inVideo ? easeOut((v.local - at) / 10) : 1);
+  return (
   <AbsoluteFill style={{ background: NAVY }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
       <defs>
@@ -48,7 +52,7 @@ export const Frame12: React.FC = () => (
     </div>
     {/* call to action */}
     <div style={{ position: "absolute", left: 90, right: 90, top: 612, display: "flex", justifyContent: "center" }}>
-      <div style={{ background: BLUE, color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 42, lineHeight: 1.2,
+      <div style={{ opacity: pop(14), transform: `translateY(${(1 - pop(14)) * 30}px)`, background: BLUE, color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 42, lineHeight: 1.2,
         padding: "18px 30px", borderRadius: 20, textAlign: "center", boxShadow: "0 8px 0 #0a5a8f" }}>
         Get your gutters checked before problems start.
       </div>
@@ -56,7 +60,7 @@ export const Frame12: React.FC = () => (
     {/* trust badges: plain text badges in the brand style (no third-party logos are recreated) */}
     <div style={{ position: "absolute", left: 50, right: 50, top: 790, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
       {BADGES.map((b) => (
-        <div key={b.title} style={{ display: "flex", alignItems: "center", gap: 16, background: "rgba(255,255,255,0.06)",
+        <div key={b.title} style={{ opacity: pop(26 + BADGES.indexOf(b) * 7), transform: `scale(${0.85 + 0.15 * pop(26 + BADGES.indexOf(b) * 7)})`, display: "flex", alignItems: "center", gap: 16, background: "rgba(255,255,255,0.06)",
           border: "2px solid rgba(62,162,230,0.55)", borderRadius: 18, padding: "16px 18px", minHeight: 96 }}>
           <svg width={58} height={58} viewBox="-30 -30 60 60" style={{ flex: "none" }}>{b.icon}</svg>
           <div style={{ fontFamily: FONT, color: WHITE, lineHeight: 1.15 }}>
@@ -68,3 +72,4 @@ export const Frame12: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+};

@@ -1,5 +1,133 @@
 {
- "gap_s": 0.4,
- "voices": {},
- "beats": []
+ "gap_s": 0.2,
+ "voices": {
+  "presenter": {
+   "voice_id": "chatterbox-clone:owner"
+  }
+ },
+ "voice_model": "chatterbox (local clone)",
+ "beats": [
+  {
+   "id": "s01",
+   "speaker": "presenter",
+   "line": "Your gutters could be damaging your home right now, and you'd never even know.",
+   "start": 6,
+   "frames": 120,
+   "voice_s": 4.0,
+   "start_frame": 6,
+   "start_s": 0.2
+  },
+  {
+   "id": "s02",
+   "speaker": "presenter",
+   "line": "Moss, leaves and debris build up over time...",
+   "start": 132,
+   "frames": 82,
+   "voice_s": 2.72,
+   "start_frame": 132,
+   "start_s": 4.4
+  },
+  {
+   "id": "s03",
+   "speaker": "presenter",
+   "line": "...until heavy rain has nowhere to go but over the edge.",
+   "start": 217,
+   "frames": 93,
+   "voice_s": 3.08,
+   "start_frame": 217,
+   "start_s": 7.233
+  },
+  {
+   "id": "s04",
+   "speaker": "presenter",
+   "line": "Worn joints start leaking, sending water down your walls.",
+   "start": 316,
+   "frames": 90,
+   "voice_s": 3.0,
+   "start_frame": 316,
+   "start_s": 10.533
+  },
+  {
+   "id": "s05",
+   "speaker": "presenter",
+   "line": "Over time, that water can lead to damp patches and even mould inside.",
+   "start": 412,
+   "frames": 136,
+   "voice_s": 4.52,
+   "start_frame": 412,
+   "start_s": 13.733
+  },
+  {
+   "id": "s06",
+   "speaker": "presenter",
+   "line": "It can rot your fascias, soffits and roof timbers...",
+   "start": 554,
+   "frames": 102,
+   "voice_s": 3.38,
+   "start_frame": 554,
+   "start_s": 18.467
+  },
+  {
+   "id": "s07",
+   "speaker": "presenter",
+   "line": "...and stain and damage your brickwork.",
+   "start": 659,
+   "frames": 54,
+   "voice_s": 1.8,
+   "start_frame": 659,
+   "start_s": 21.967
+  },
+  {
+   "id": "s08",
+   "speaker": "presenter",
+   "line": "And here's what most people miss: if your eaves support tray is missing or damaged, water running down the roof underlay can escape behind the gutter.",
+   "start": 719,
+   "frames": 238,
+   "voice_s": 7.92,
+   "start_frame": 719,
+   "start_s": 23.967
+  },
+  {
+   "id": "s09",
+   "speaker": "presenter",
+   "line": "A small blockage can turn into a big repair bill.",
+   "start": 963,
+   "frames": 74,
+   "voice_s": 2.44,
+   "start_frame": 963,
+   "start_s": 32.1
+  },
+  {
+   "id": "s10",
+   "speaker": "presenter",
+   "line": "The good news? It's easy to prevent.",
+   "start": 1043,
+   "frames": 81,
+   "voice_s": 2.7,
+   "start_frame": 1043,
+   "start_s": 34.767
+  },
+  {
+   "id": "s11",
+   "speaker": "presenter",
+   "line": "Our team will clear your gutters safely and keep your roofline in good shape.",
+   "start": 1130,
+   "frames": 132,
+   "voice_s": 4.38,
+   "start_frame": 1130,
+   "start_s": 37.667
+  },
+  {
+   "id": "s12",
+   "speaker": "presenter",
+   "line": "Don't wait for water to get in. Book your gutter clean with Roofs of London today. A local company you can trust.",
+   "start": 1268,
+   "frames": 206,
+   "voice_s": 6.86,
+   "start_frame": 1268,
+   "start_s": 42.267
+  }
+ ],
+ "total_frames": 1522,
+ "total_s": 50.73
 }

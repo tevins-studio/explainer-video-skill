@@ -119,7 +119,7 @@ export const Frame11: React.FC = () => {
           <Label x={690} y={1790} to={[lx(RUNGS[12], 1) + 10, RUNGS[12] + 6]} text="Ladder footed" w={230} />
         </g>
       } />
-      <div style={{ position: "absolute", left: 60, right: 60, top: 150, display: "flex", justifyContent: "center" }}>
+      <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 150, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "rgba(11,21,33,0.82)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 48,
           lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
           A professional gutter clean, done safely.

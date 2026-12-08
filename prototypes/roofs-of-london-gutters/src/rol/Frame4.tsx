@@ -1,4 +1,5 @@
 import React from "react";
+import { useVideo, easeOut } from "./VideoCtx";
 import { AbsoluteFill } from "remotion";
 import { BLUE, FONT, WHITE } from "./brand";
 
@@ -26,6 +27,7 @@ const Bricks: React.FC<{ id: string; wet?: boolean }> = ({ id, wet }) => (
 );
 
 export const Frame4: React.FC = () => {
+  const { f } = useVideo();
   // the wet streak's outline: narrow at the joint, spreading as it runs down the wall
   const streak = `M ${JX - 40} ${WALL} Q ${JX - 70} 900 ${JX - 110} 1100 Q ${JX - 170} 1350 ${JX - 150} 1600 Q ${JX - 130} 1780 ${JX - 200} 1920
     L ${JX + 230} 1920 Q ${JX + 170} 1760 ${JX + 190} 1580 Q ${JX + 220} 1320 ${JX + 140} 1080 Q ${JX + 90} 900 ${JX + 60} ${WALL} Z`;
@@ -86,7 +88,7 @@ export const Frame4: React.FC = () => {
         {rivulets.map((r, i) => (
           <g key={i}>
             <path d={r} stroke="#9fc8e0" strokeWidth={12 - i * 2} fill="none" strokeLinecap="round" opacity={0.75} />
-            <path d={r} stroke="#ffffff" strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.7} strokeDasharray="30 50" />
+            <path d={r} stroke="#ffffff" strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.7} strokeDasharray="30 50" strokeDashoffset={-f * (6 + i * 2)} />
           </g>
         ))}
         {/* a bracket on the fascia, water tracking back along it */}
@@ -111,7 +113,7 @@ export const Frame4: React.FC = () => {
         <path d={`M ${JX} ${GT + 60} Q ${JX + 14} ${GT + 120} ${JX + 4} ${GB + 6}`} stroke="#bfe0f2" strokeWidth={8} fill="none" strokeLinecap="round" />
         <path d={`M ${JX - 30} ${GB + 6} Q ${JX} ${GB + 22} ${JX + 34} ${GB + 6}`} stroke="#bfe0f2" strokeWidth={10} fill="none" strokeLinecap="round" />
         {[[JX - 18, GB + 60, 1.2], [JX + 12, GB + 130, 1.0], [JX - 6, GB + 230, 1.3], [JX + 22, GB + 320, 0.9], [JX - 26, GB + 420, 1.1]].map(([x, y, s], i) => (
-          <path key={i} transform={`translate(${x} ${y}) scale(${s})`} d="M 0 -18 Q 12 0 0 10 Q -12 0 0 -18 Z" fill="#cfe8f5" stroke="#5f97b8" strokeWidth={2.2} />
+          <path key={i} transform={`translate(${x} ${GB + 20 + ((y - GB - 20 + f * 9) % 520)}) scale(${s})`} d="M 0 -18 Q 12 0 0 10 Q -12 0 0 -18 Z" fill="#cfe8f5" stroke="#5f97b8" strokeWidth={2.2} />
         ))}
 
         {/* the inset: the seal magnified */}
@@ -137,7 +139,7 @@ export const Frame4: React.FC = () => {
         <text x={250} y={1638} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} fill={WHITE}>Worn joint seal</text>
         <rect width={1080} height={1920} fill="url(#f4-vig)" />
       </svg>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 120, display: "flex", justifyContent: "center" }}>
+      <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 120, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "rgba(11,21,33,0.85)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 50,
           lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
           Leaking joints send water down your walls.

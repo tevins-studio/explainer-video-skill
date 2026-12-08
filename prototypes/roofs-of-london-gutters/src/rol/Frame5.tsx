@@ -1,4 +1,5 @@
 import React from "react";
+import { useVideo, easeOut } from "./VideoCtx";
 import { AbsoluteFill } from "remotion";
 import { BLUE, FONT, WHITE } from "./brand";
 
@@ -50,7 +51,9 @@ const Damp: React.FC<{ cx: number; cy: number; rx: number; ry: number; seed: num
   </g>
 );
 
-export const Frame5: React.FC = () => (
+export const Frame5: React.FC = () => {
+  const { f } = useVideo();
+  return (
   <AbsoluteFill style={{ background: "#efe6d4" }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
       <defs>
@@ -144,7 +147,7 @@ export const Frame5: React.FC = () => (
         ))}
         {Array.from({ length: 70 }, (_, i) => {
           const x = WX0 + rnd(i) * (WX1 - WX0);
-          const y = WY0 + rnd(i + 70) * (WY1 - WY0);
+          const y = WY0 + ((rnd(i + 70) * (WY1 - WY0) + f * 30) % (WY1 - WY0));
           return <path key={i} d={`M ${x} ${y} l -6 26`} stroke="#e3eef5" strokeWidth={2} opacity={0.6} />;
         })}
         {/* drops on the glass */}
@@ -191,7 +194,7 @@ export const Frame5: React.FC = () => (
       </g>
       <rect width={1080} height={1920} fill="url(#f5-vig)" />
     </svg>
-    <div style={{ position: "absolute", left: 60, right: 60, top: 1600, display: "flex", justifyContent: "center" }}>
+    <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 1600, display: "flex", justifyContent: "center" }}>
       <div style={{ background: "rgba(11,21,33,0.85)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 48,
         lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
         Over time, persistent water can contribute to damp inside.
@@ -199,3 +202,4 @@ export const Frame5: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+};

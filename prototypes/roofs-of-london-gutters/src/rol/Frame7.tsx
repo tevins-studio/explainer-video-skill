@@ -182,7 +182,7 @@ export const Frame7: React.FC = () => {
         <Label x={30} y={1520} to={[WET_X - 90, TOP + 4 * (BH + MJ) + MJ / 2]} text="Washed-out mortar & cracks" w={520} />
         <rect width={1080} height={1920} fill="url(#f7-vig)" />
       </svg>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 100, display: "flex", justifyContent: "center" }}>
+      <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 100, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "rgba(11,21,33,0.85)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 48,
           lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
           Constant wetting can stain and damage brickwork.

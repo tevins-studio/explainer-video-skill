@@ -311,7 +311,7 @@ export const Frame2: React.FC = () => {
         </g>
         <rect width={1080} height={1920} fill="url(#f2-vig)" />
       </svg>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 120, display: "flex", justifyContent: "center" }}>
+      <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 120, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "rgba(11,21,33,0.82)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 50,
           lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
           Moss, leaves and debris build up over time.

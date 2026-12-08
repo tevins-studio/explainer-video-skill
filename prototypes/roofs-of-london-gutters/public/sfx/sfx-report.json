@@ -1,0 +1,52 @@
+{
+ "whoosh": {
+  "source": "generated",
+  "library_key": "d91b5bb19228",
+  "prompt": "fast whip pan whoosh for a scene change",
+  "seed": 7,
+  "seconds": 0.4,
+  "crest_db": 16.9,
+  "active_rms_db": -30.0,
+  "peak_db": -15.2
+ },
+ "drip": {
+  "source": "generated",
+  "library_key": "ac4707e1f9d2",
+  "prompt": "two water drips from a leaking gutter joint",
+  "seed": 7,
+  "seconds": 0.6,
+  "crest_db": 15.4,
+  "active_rms_db": -30.0,
+  "peak_db": -15.7
+ },
+ "rain": {
+  "source": "generated",
+  "library_key": "a41e5a808bdc",
+  "prompt": "steady rain on a roof and gutter",
+  "seed": 7,
+  "seconds": 4.0,
+  "crest_db": 20.8,
+  "active_rms_db": -30.0,
+  "peak_db": -9.1
+ },
+ "pop": {
+  "source": "generated",
+  "library_key": "fff48f5c2516",
+  "prompt": "soft pop: a badge appears",
+  "seed": 7,
+  "seconds": 0.25,
+  "crest_db": 15.5,
+  "active_rms_db": -30.0,
+  "peak_db": -12.9
+ },
+ "sparkle": {
+  "source": "generated",
+  "library_key": "29fc3c823a62",
+  "prompt": "sparkle chime: a clean gutter, the end card",
+  "seed": 7,
+  "seconds": 0.8,
+  "crest_db": 12.6,
+  "active_rms_db": -30.0,
+  "peak_db": -18.9
+ }
+}

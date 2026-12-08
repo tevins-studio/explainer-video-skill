@@ -1,5 +1,6 @@
 import React from "react";
 import { staticFile } from "remotion";
+import { useVideo } from "./VideoCtx";
 
 /** The Roofs of London presenter: one fixed design, posed in code, so he is identical in every
  *  frame. A friendly professional in his thirties: short brown side-parted hair, navy quarter-zip
@@ -234,7 +235,27 @@ type Props = {
   holdBehindR?: (wrist: P, ang: number) => React.ReactNode;
 };
 
-export const Presenter: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand, face = FACES.friendly, blink = false, bob = 0, holdR, holdBehindR }) => {
+export const Presenter: React.FC<Props> = (props) => {
+  const v = useVideo();
+  if (!v.inVideo) return <PresenterArt {...props} />;
+  // in the video: lip-sync from the voice envelope, irregular blinks, breathing, small talking gestures
+  const f = v.f;
+  const talking = v.mouth > 0.1;
+  const base = props.face ?? FACES.friendly;
+  const face: Face = talking && base.mouth !== "o" ? { ...base, mouth: "talk", open: Math.min(1, v.mouth * 1.25) } : base;
+  const blink = [0, 97, 211, 290, 403].some((s) => f % 431 >= s && f % 431 < s + 4);
+  const pose0 = props.pose ?? POSES.stand;
+  const g = talking ? 1 : 0.35;
+  const pose: Pose = {
+    ...pose0,
+    armR: [pose0.armR[0] + g * 3 * Math.sin(f / 9), pose0.armR[1] + g * 4 * Math.sin(f / 7 + 1)],
+    armL: [pose0.armL[0] + g * 3 * Math.sin(f / 10 + 2), pose0.armL[1] + g * 4 * Math.sin(f / 8)],
+    head: pose0.head + 2.2 * Math.sin(f / 23) + (talking ? 1.2 * Math.sin(f / 5) : 0),
+  };
+  return <PresenterArt {...props} face={face} pose={pose} blink={blink} bob={(props.bob ?? 0) + 3 * Math.sin(f / 19)} />;
+};
+
+const PresenterArt: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand, face = FACES.friendly, blink = false, bob = 0, holdR, holdBehindR }) => {
   const st = { stroke: LINE, strokeWidth: 3.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   const hipY = -520;
   const hipR: P = [-44, hipY], hipL: P = [44, hipY];

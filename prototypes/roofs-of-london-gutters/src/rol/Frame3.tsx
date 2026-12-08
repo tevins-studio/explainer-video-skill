@@ -1,4 +1,5 @@
 import React from "react";
+import { useVideo, easeOut } from "./VideoCtx";
 import { AbsoluteFill } from "remotion";
 import { HouseScene, GUTTER, DOWNPIPE, CAM0 } from "./House";
 import { FACES, POSES, Presenter } from "./Presenter";
@@ -16,6 +17,7 @@ const GROUND = 1470;
 
 /** a curtain of water pouring over the gutter lip at x, width w, falling to the ground */
 const Spill: React.FC<{ x: number; w: number; i: number; land?: number }> = ({ x, w, i, land = GROUND }) => {
+  const { f } = useVideo();
   const top = GUTTER.top + 4;
   const bow = 22 + rnd(i) * 14; // water leaves the lip with a little forward throw
   const d = `M ${x - w / 2} ${top} Q ${x - w / 2 + bow * 0.2} ${top + 30} ${x - w * 0.42 + bow} ${top + 120} L ${x - w * 0.35 + bow} ${land}
@@ -26,7 +28,7 @@ const Spill: React.FC<{ x: number; w: number; i: number; land?: number }> = ({ x
       {Array.from({ length: 5 }, (_, k) => {
         const xx = x - w * 0.36 + (k / 4) * w * 0.72 + bow;
         return <path key={k} d={`M ${xx - bow + (k - 2) * 2} ${top + 10} Q ${xx - bow * 0.3} ${top + 60} ${xx} ${top + 140} L ${xx + (rnd(i + k) - 0.5) * 8} ${land - 10}`}
-          stroke="#eef8fd" strokeWidth={2.4 + rnd(i * 3 + k) * 2} fill="none" opacity={0.85} strokeDasharray={`${40 + rnd(k + i) * 60} ${10 + rnd(k) * 20}`} />;
+          stroke="#eef8fd" strokeWidth={2.4 + rnd(i * 3 + k) * 2} fill="none" opacity={0.85} strokeDasharray={`${40 + rnd(k + i) * 60} ${10 + rnd(k) * 20}`} strokeDashoffset={-f * (14 + k * 2)} />;
       })}
       {/* splash where it lands */}
       <ellipse cx={x + bow} cy={land + 6} rx={w * 0.9} ry={12} fill="#cfe7f4" opacity={0.55} />
@@ -42,6 +44,7 @@ const Spill: React.FC<{ x: number; w: number; i: number; land?: number }> = ({ x
 };
 
 export const Frame3: React.FC = () => {
+  const { f } = useVideo();
   const spills = [
     { x: 190, w: 70 }, { x: 340, w: 90 }, { x: 500, w: 60 }, { x: 640, w: 110 }, { x: 800, w: 80 },
   ];
@@ -92,14 +95,14 @@ export const Frame3: React.FC = () => {
           {/* heavy rain across the whole frame */}
           {Array.from({ length: 260 }, (_, i) => {
             const x = rnd(i) * 1200 - 60;
-            const y = rnd(i + 500) * 1920;
+            const y = ((rnd(i + 500) * 2000 + f * (46 + rnd(i + 7) * 14)) % 2000) - 60;
             const l = 40 + rnd(i + 900) * 50;
             return <path key={`r${i}`} d={`M ${x} ${y} l ${-l * 0.22} ${l}`} stroke="#dbeaf3" strokeWidth={rnd(i + 3) > 0.7 ? 3 : 2} opacity={0.55} strokeLinecap="round" />;
           })}
           <rect x={0} y={0} width={1080} height={1920} fill="#1d2a38" opacity={0.18} />
         </g>
       } />
-      <div style={{ position: "absolute", left: 60, right: 60, top: 120, display: "flex", justifyContent: "center" }}>
+      <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 120, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "rgba(11,21,33,0.85)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 50,
           lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
           When it rains, the water has nowhere to go.

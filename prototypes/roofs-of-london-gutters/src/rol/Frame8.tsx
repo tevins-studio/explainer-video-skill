@@ -174,7 +174,7 @@ export const Frame8: React.FC = () => (
         <Tag x={60} y={762} to={[540, FAS.bot + 46]} text="Wet fascia, soffit & wall" c={BAD} />
       </g>
     </svg>
-    <div style={{ position: "absolute", left: 50, right: 50, top: 60, display: "flex", justifyContent: "center" }}>
+    <div data-caption="1" style={{ position: "absolute", left: 50, right: 50, top: 60, display: "flex", justifyContent: "center" }}>
       <div style={{ background: "rgba(5,10,18,0.9)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 44,
         lineHeight: 1.2, padding: "16px 28px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
         A missing or damaged eaves support tray can let water escape behind the gutter.

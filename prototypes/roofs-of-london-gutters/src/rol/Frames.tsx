@@ -50,7 +50,7 @@ export const Frame1: React.FC = () => (
         <Presenter x={800} y={1690} scale={0.7} pose={POSES.pointUp} face={FACES.explaining} />
       </g>
     } />
-    <div style={{ position: "absolute", left: 60, right: 60, top: 150, display: "flex", justifyContent: "center" }}>
+    <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 150, display: "flex", justifyContent: "center" }}>
       <div style={{ background: "rgba(11,21,33,0.82)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 50,
         lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
         Blocked gutters cause more damage than you think.
@@ -70,7 +70,7 @@ export const Frame10: React.FC = () => (
         <Presenter x={800} y={1690} scale={0.7} pose={{ ...POSES.welcome, armR: [-24, -64] }} face={FACES.happy} />
       </g>
     } />
-    <div style={{ position: "absolute", left: 60, right: 60, top: 150, display: "flex", justifyContent: "center" }}>
+    <div data-caption="1" style={{ position: "absolute", left: 60, right: 60, top: 150, display: "flex", justifyContent: "center" }}>
       <div style={{ background: "rgba(11,21,33,0.82)", color: WHITE, fontFamily: FONT, fontWeight: 800, fontSize: 50,
         lineHeight: 1.18, padding: "18px 30px", borderRadius: 18, textAlign: "center", borderBottom: `6px solid ${BLUE}` }}>
         The good news? It's easy to prevent.
