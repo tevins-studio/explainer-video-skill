@@ -14,7 +14,7 @@ quarter-zip, small logo on the left chest), UK house, 12-frame storyboard approv
 
 ## Status
 
-- 2026-12-08: presenter + frame 1 APPROVED (logo embroidered, inside the left chest). Frame 2 (view along the gutter run) APPROVED. Frame 3 APPROVED. Frame 4 APPROVED. Frame 5 (damp inside: stained corner and mould; below-sill patch removed at the user's request, `Frame05`) sent for approval.
+- 2026-12-08: presenter + frame 1 APPROVED (logo embroidered, inside the left chest). Frame 2 (view along the gutter run) APPROVED. Frame 3 APPROVED. Frame 4 APPROVED. Frame 5 APPROVED (below-sill damp removed). Frame 6 (rotting fascia, sagging soffit, decaying rafter feet, `Frame06`) sent for approval.
 - 2026-12-08: stickman rejected. New presenter (`src/rol/Presenter.tsx`, one design posed in
   code) and storyboard frame 1 (`Frame01`) sent: `work/review-v2/`. Process: every frame is a
   full 1080x1920 still, approved before it is animated.
