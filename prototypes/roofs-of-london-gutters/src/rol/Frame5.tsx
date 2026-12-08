@@ -4,7 +4,7 @@ import { BLUE, FONT, WHITE } from "./brand";
 
 /** Frame 5: inside the front bedroom, on the same front wall. Through the window the gutter is
  *  overflowing in the rain; on the plaster, damp has come through near the ceiling in the corner
- *  (tide-marked staining, peeling paint, mould spotting) and below the window sill.
+ *  (tide-marked staining, peeling paint, mould spotting).
  *  The caption says persistent water CAN contribute to damp: not every blocked gutter does. */
 
 const INK = "#262a33";
@@ -101,10 +101,9 @@ export const Frame5: React.FC = () => (
       <path d="M 900 0 V 120" stroke="#8a8a8a" strokeWidth={3} />
       <path d="M 860 120 L 940 120 L 960 170 L 840 170 Z" fill="#e8e0cf" stroke="#b9ae98" strokeWidth={3} />
 
-      {/* the damp: in the top corner under the eaves, and below the window sill */}
+      {/* the damp: in the top corner under the eaves */}
       <Damp cx={250} cy={CEIL + 140} rx={220} ry={190} seed={3} />
       <Damp cx={70} cy={CEIL + 120} rx={90} ry={200} seed={19} />
-      <Damp cx={560} cy={1170} rx={210} ry={80} seed={41} />
       {/* black mould spotting tight in the corner */}
       {Array.from({ length: 70 }, (_, i) => {
         const r = Math.pow(rnd(i + 7), 1.6) * 170;
