@@ -20,7 +20,7 @@ const BADGES: { title: string; sub?: React.ReactNode; icon: React.ReactNode }[] 
   { title: "Fully insured", icon: shield(tick) },
   { title: "Google Guaranteed", icon: shield(tick) },
   { title: "5-star rated", sub: <><span style={{ color: "#f4c542", letterSpacing: "0.08em" }}>★★★★★</span> on Google</>, icon: <path d={STAR} transform="scale(2.3)" fill="#f4c542" stroke="#b8860b" strokeWidth={1} /> },
-  { title: "Vetted & trusted", sub: "TradeWatch trader", icon: shield(<path d="M 0 -12 L 3.5 -4 L 12 -4 L 5 1.5 L 7.5 10 L 0 5 L -7.5 10 L -5 1.5 L -12 -4 L -3.5 -4 Z" fill={WHITE} />) },
+  { title: "Vetted & trusted", sub: "TradeWatch UK trader", icon: shield(<path d="M 0 -12 L 3.5 -4 L 12 -4 L 5 1.5 L 7.5 10 L 0 5 L -7.5 10 L -5 1.5 L -12 -4 L -3.5 -4 Z" fill={WHITE} />) },
 ];
 
 export const Frame12: React.FC = () => (
