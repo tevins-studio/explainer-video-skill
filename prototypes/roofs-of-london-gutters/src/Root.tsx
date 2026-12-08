@@ -15,6 +15,7 @@ import { Frame5 } from "./rol/Frame5";
 import { Frame6 } from "./rol/Frame6";
 import { Frame7 } from "./rol/Frame7";
 import { Frame8 } from "./rol/Frame8";
+import { Frame9 } from "./rol/Frame9";
 
 /** The sample holds the first beats, so a check render costs seconds, not minutes. */
 const SAMPLE = (storyboard as Storyboard).beats.slice(0, 4).map((b) => b.id);
@@ -41,6 +42,7 @@ export const Root: React.FC = () => (
     <Composition id="Frame06" component={Frame6} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame07" component={Frame7} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame08" component={Frame8} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+    <Composition id="Frame09" component={Frame9} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     {SAMPLE.length > 0 && (
       <Composition id="Sample" component={Body} width={1920} height={1080} fps={FPS}
         durationInFrames={layout(SAMPLE).total} defaultProps={{ ids: SAMPLE }} />
