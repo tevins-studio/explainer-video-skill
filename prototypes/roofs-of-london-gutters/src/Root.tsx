@@ -10,6 +10,7 @@ import { PreviewClip, PreviewCutaway, PreviewPresenter } from "./rol/Preview";
 import { DesignSheet, Frame1 } from "./rol/Frames";
 import { Frame2 } from "./rol/Frame2";
 import { Frame3 } from "./rol/Frame3";
+import { Frame4 } from "./rol/Frame4";
 
 /** The sample holds the first beats, so a check render costs seconds, not minutes. */
 const SAMPLE = (storyboard as Storyboard).beats.slice(0, 4).map((b) => b.id);
@@ -31,6 +32,7 @@ export const Root: React.FC = () => (
     <Composition id="Frame01" component={Frame1} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame02" component={Frame2} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame03" component={Frame3} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+    <Composition id="Frame04" component={Frame4} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     {SAMPLE.length > 0 && (
       <Composition id="Sample" component={Body} width={1920} height={1080} fps={FPS}
         durationInFrames={layout(SAMPLE).total} defaultProps={{ ids: SAMPLE }} />
