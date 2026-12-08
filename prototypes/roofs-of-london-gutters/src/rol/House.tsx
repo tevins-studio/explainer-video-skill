@@ -110,7 +110,7 @@ export const GutterDebris: React.FC<{ x0?: number; x1?: number; amount?: number 
   </g>
 );
 
-export const HouseScene: React.FC<{ f: number; cam?: Cam; overlay?: React.ReactNode; front?: React.ReactNode; rainK?: number; blocked?: boolean }> = ({ f, cam = CAM0, overlay, front, rainK = 0, blocked = false }) => {
+export const HouseScene: React.FC<{ f: number; cam?: Cam; overlay?: React.ReactNode; front?: React.ReactNode; rainK?: number; blocked?: boolean; debrisX0?: number }> = ({ f, cam = CAM0, overlay, front, rainK = 0, blocked = false, debrisX0 }) => {
   const sky = rainK > 0 ? `rgba(70,80,92,${0.55 * rainK})` : "transparent";
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
@@ -192,7 +192,7 @@ export const HouseScene: React.FC<{ f: number; cam?: Cam; overlay?: React.ReactN
         <path d={`M ${DOWNPIPE.x + DOWNPIPE.w / 2} ${GUTTER.top + GUTTER.h} q 0 26 -14 40 q -12 14 -12 38 V ${DOWNPIPE.y1}`} stroke={INK} strokeWidth={DOWNPIPE.w + 6} fill="none" />
         <path d={`M ${DOWNPIPE.x + DOWNPIPE.w / 2} ${GUTTER.top + GUTTER.h} q 0 26 -14 40 q -12 14 -12 38 V ${DOWNPIPE.y1}`} stroke="#25282c" strokeWidth={DOWNPIPE.w} fill="none" />
         {[980, 1150, 1320].map((y) => <rect key={y} x={DOWNPIPE.x - 20} y={y} width={DOWNPIPE.w + 12} height={10} fill="#2a2d31" stroke={INK} strokeWidth={2} />)}
-        {blocked && <GutterDebris />}
+        {blocked && <GutterDebris x0={debrisX0 ?? GUTTER.x0 + 20} />}
         {overlay}
         {/* front garden, path, low wall, pavement */}
         <rect x={-300} y={1470} width={1680} height={600} fill="url(#h-lawn)" />
