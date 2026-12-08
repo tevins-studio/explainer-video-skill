@@ -227,9 +227,14 @@ const HeadArt: React.FC<{ face: Face; blink?: boolean }> = ({ face, blink }) => 
 
 // ------------------------------------------------------------------ the figure
 
-type Props = { x: number; y: number; scale?: number; pose?: Pose; face?: Face; blink?: boolean; bob?: number };
+type Props = {
+  x: number; y: number; scale?: number; pose?: Pose; face?: Face; blink?: boolean; bob?: number;
+  /** a prop held in his right hand (the viewer's left): wrist position and forearm angle, in the body frame */
+  holdR?: (wrist: P, ang: number) => React.ReactNode;
+  holdBehindR?: (wrist: P, ang: number) => React.ReactNode;
+};
 
-export const Presenter: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand, face = FACES.friendly, blink = false, bob = 0 }) => {
+export const Presenter: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand, face = FACES.friendly, blink = false, bob = 0, holdR, holdBehindR }) => {
   const st = { stroke: LINE, strokeWidth: 3.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
   const hipY = -520;
   const hipR: P = [-44, hipY], hipL: P = [44, hipY];
@@ -293,6 +298,7 @@ export const Presenter: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand
       <path d="M -6 ${hipY + 26} L -4 ${hipY + 74}" stroke={TROUSER_SH} strokeWidth={3} />
 
       <g transform={`translate(0 ${bob}) rotate(${pose.lean} 0 ${hipY})`}>
+        {holdBehindR?.(wrR, angOf(elR, wrR))}
         {/* arms behind the torso when they hang; the sleeves are part of the top */}
         {sleeveArm(shR, elR, wrR)}
         {sleeveArm(shL, elL, wrL)}
@@ -341,6 +347,7 @@ export const Presenter: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand
         {cuff(elL, wrL)}
         <Hand at={wrR} a={angOf(elR, wrR)} shape={pose.handR} />
         <Hand at={wrL} a={angOf(elL, wrL)} shape={pose.handL} mirror />
+        {holdR?.(wrR, angOf(elR, wrR))}
         {/* neck and head */}
         <path d={`M -30 ${shY - 30} L -28 ${shY - 70} L 28 ${shY - 70} L 30 ${shY - 30} Z`} fill={SKIN} {...st} />
         <path d={`M -28 ${shY - 60} Q 0 ${shY - 44} 28 ${shY - 60} L 28 ${shY - 70} L -28 ${shY - 70} Z`} fill={SKIN_SH} />
