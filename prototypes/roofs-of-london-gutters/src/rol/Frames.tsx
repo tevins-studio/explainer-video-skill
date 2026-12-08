@@ -17,11 +17,13 @@ export const DesignSheet: React.FC = () => (
       {/* full figure, hero pose */}
       <Presenter x={395} y={1360} scale={0.94} pose={{ ...POSES.welcome, armR: [-22, -58] }} face={FACES.friendly} />
       <text x={340} y={1430} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={26} fill="#5a6475">full figure · about six heads tall</text>
-      {/* logo detail */}
-      <rect x={640} y={270} width={380} height={260} rx={18} fill={WHITE} stroke="#cfd6df" strokeWidth={3} />
-      <rect x={668} y={300} width={324} height={176} rx={10} fill="#1b2b45" />
-      <image href={staticFile("brand/logo-wide.png")} x={680} y={306} width={300} height={(300 * 400) / 752} />
-      <text x={830} y={512} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={22} fill="#5a6475">logo: the supplied image, unaltered</text>
+      {/* logo detail: a close-up of the embroidery on the fabric */}
+      <rect x={640} y={270} width={380} height={260} rx={18} fill="#1b2b45" stroke="#cfd6df" strokeWidth={3} />
+      <svg x={642} y={272} width={376} height={256} viewBox="16 -820 176 120">
+        <Presenter x={0} y={0} pose={POSES.stand} face={FACES.friendly} />
+      </svg>
+      <rect x={640} y={270} width={380} height={260} rx={18} fill="none" stroke="#cfd6df" strokeWidth={3} />
+      <text x={830} y={562} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={22} fill="#5a6475">embroidered logo · close-up</text>
       {/* second pose */}
       <Presenter x={830} y={1360} scale={0.6} pose={POSES.pointUp} face={FACES.explaining} />
       <text x={830} y={1430} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={26} fill="#5a6475">pointing out</text>

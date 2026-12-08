@@ -316,11 +316,21 @@ export const Presenter: React.FC<Props> = ({ x, y, scale = 1, pose = POSES.stand
           <rect x={-5} y={0} width={10} height={26} rx={3} fill={ZIP} stroke={LINE} strokeWidth={2} />
           <rect x={-2.5} y={16} width={5} height={7} rx={2} fill="#7d848c" />
         </g>
-        {/* the logo: the supplied image, small on his left chest (the viewer's right), never mirrored */}
-        <g>
-          <rect x={52 - 2} y={shY + 66 - 2} width={logoW + 4} height={logoH + 4} rx={3} fill={NAVY_SH} />
-          <image href={staticFile("brand/logo-wide.png")} x={52} y={shY + 66} width={logoW} height={logoH} preserveAspectRatio="xMidYMid meet" />
-        </g>
+        {/* the logo, embroidered: the supplied artwork with only its navy background removed, sitting
+            straight on the fabric; a raised-thread shadow and a fine satin-stitch texture */}
+        <defs>
+          <filter id="embroider" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9 0.08" numOctaves={1} seed={3} result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0" result="thread" />
+            <feComposite in="thread" in2="SourceAlpha" operator="in" result="tex" />
+            <feOffset in="SourceAlpha" dx={0.8} dy={1.2} result="off" />
+            <feFlood floodColor="#0a1220" floodOpacity="0.7" />
+            <feComposite in2="off" operator="in" result="shadow" />
+            <feMerge><feMergeNode in="shadow" /><feMergeNode in="SourceGraphic" /><feMergeNode in="tex" /></feMerge>
+          </filter>
+        </defs>
+        <image href={staticFile("brand/logo-embroidery.png")} x={52} y={shY + 66} width={logoW} height={logoH}
+          preserveAspectRatio="xMidYMid meet" filter="url(#embroider)" />
         {/* forearm cuffs and hands */}
         {cuff(elR, wrR)}
         {cuff(elL, wrL)}
