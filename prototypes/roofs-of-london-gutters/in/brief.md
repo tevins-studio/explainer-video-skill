@@ -15,3 +15,21 @@
 - **Voice:** professional British male, Edge Ryan quality. Subtitles, music and effects.
 - **Narration:** supplied by the user (not yet received in the conversation).
 - **Approval:** style preview first, then the full video. Free tools only.
+
+## Revision 2026-12-08 — storyboard (12 frames, each approved as a still first)
+
+1. Presenter outside a typical British house, introducing blocked gutters.
+2. Close-up of a gutter full of moss, leaves and debris.
+3. Rain unable to drain, overflowing; the potential damage.
+4. Water escaping around gutter joints and running down the walls.
+5. Persistent water exposure can contribute to damp inside: damp patches on an internal wall.
+6. Damage to fascia boards, soffits and timber through prolonged exposure.
+7. Water affecting external brickwork and walls.
+8. Missing or damaged eaves support trays let water on the underlay escape behind the gutter (cross-section).
+9. Consequences; repairs can cost far more than routine maintenance (no invented prices).
+10. The same presenter, outside the same house.
+11. A roofer cleans the gutters; the presenter footing the ladder at its base; ladder secured; safe work.
+12. Presenter and the Roofs of London logo.
+
+Presenter: a proper 2D cartoon character, natural proportions, navy quarter-zip, the logo small
+and readable on the left chest, expressive face. Not a stickman, not a nursery cartoon.

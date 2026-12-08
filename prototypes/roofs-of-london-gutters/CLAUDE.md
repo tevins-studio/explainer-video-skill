@@ -1,10 +1,10 @@
-<!-- router: Roofs of London gutters short (vertical) — style preview sent 2026-12-08 (work/review/); waiting on approval and on the user's narration text -->
+<!-- router: Roofs of London gutters short (vertical) — new cartoon presenter + storyboard frame 1 sent for approval 2026-12-08 (work/review-v2/); frame-by-frame approval, no animation yet -->
 # roofs-of-london-gutters — Roofs of London: Why You Should Never Ignore Your Gutters (vertical short)
 
 ## What it is
 
-Vertical 45–50 s explainer for Roofs of London (brief: `in/brief.md`). Stickman presenter in a
-branded T-shirt, UK house, eaves cutaway. Edge Ryan voice. Separate from the documentary projects.
+Vertical 45–50 s explainer for Roofs of London (brief: `in/brief.md`). Cartoon presenter (navy
+quarter-zip, small logo on the left chest), UK house, 12-frame storyboard approved frame by frame. Edge Ryan voice. Separate from the documentary projects.
 
 ## Compositions
 
@@ -14,6 +14,9 @@ branded T-shirt, UK house, eaves cutaway. Edge Ryan voice. Separate from the doc
 
 ## Status
 
+- 2026-12-08: stickman rejected. New presenter (`src/rol/Presenter.tsx`, one design posed in
+  code) and storyboard frame 1 (`Frame01`) sent: `work/review-v2/`. Process: every frame is a
+  full 1080x1920 still, approved before it is animated.
 - 2026-12-08: style preview made: presenter still, eaves cutaway still, 6 s motion clip
   (`work/review/`). Rig copied from `../stone-age-test/src/stick/` (that project untouched).
   Waiting on approval and on the narration text.
@@ -37,5 +40,8 @@ Deviations: none.
 
 ## Decisions
 
+- 2026-12-08: presenter is a proper 2D cartoon character (not a stickman), natural proportions,
+  navy quarter-zip, the supplied logo small on the left chest. Same presenter, house and palette
+  in every frame. 12-frame storyboard (see in/brief.md); frame-by-frame approval.
 - 2026-12-08: logo used as the supplied image (cropped border only), never redrawn; the
   chest print counter-flips so it never mirrors. Free tools only.
