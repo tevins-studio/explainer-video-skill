@@ -18,6 +18,7 @@ import { Frame8 } from "./rol/Frame8";
 import { Frame9 } from "./rol/Frame9";
 import { Frame11 } from "./rol/Frame11";
 import { Frame12 } from "./rol/Frame12";
+import { Thumbnail } from "./rol/Thumbnail";
 import { TOTAL as VIDEO_TOTAL, Video } from "./rol/Video";
 
 /** The sample holds the first beats, so a check render costs seconds, not minutes. */
@@ -51,6 +52,7 @@ export const Root: React.FC = () => (
     <Composition id="Frame10" component={Frame10} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame11" component={Frame11} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="Frame12" component={Frame12} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+    <Composition id="ThumbnailShorts" component={Thumbnail} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     {SAMPLE.length > 0 && (
       <Composition id="Sample" component={Body} width={1920} height={1080} fps={FPS}
         durationInFrames={layout(SAMPLE).total} defaultProps={{ ids: SAMPLE }} />
